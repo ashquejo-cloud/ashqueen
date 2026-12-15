@@ -1,0 +1,1272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Pink & Purple Portfolio</title>
+
+<style>
+:root {
+    --pink: #ff29b8;
+    --purple: #a855f7;
+    --light-purple: #d8a5ff;
+    --white: #ffffff;
+    --dark: #17121d;
+    --card: #241b2d;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #faf7fc;
+    color: #29202f;
+    font-family: Arial, sans-serif;
+}
+
+/* NAVIGATION */
+
+header {
+    background: white;
+    padding: 18px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 3px 15px #d9c6e8;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: var(--pink);
+    text-shadow: 0 0 10px #ffb3e9;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #493052;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: var(--pink);
+}
+
+/* HERO HEADER */
+
+.hero {
+    height: 480px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #e9c5ff, #ffb6e8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.cover-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transform: scale(1);
+    display: none;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(24,10,35,.65),
+        rgba(35,10,50,.25)
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+    padding: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 7vw, 70px);
+    text-shadow: 0 0 15px var(--pink);
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.neon-button {
+    display: inline-block;
+    padding: 13px 27px;
+    background: var(--pink);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 0 15px #ff29b8;
+}
+
+.neon-button:hover {
+    background: var(--purple);
+    box-shadow: 0 0 20px var(--purple);
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 60px 7%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    font-size: 34px;
+    color: var(--purple);
+}
+
+.section-title p {
+    color: #88738f;
+    margin-top: 8px;
+}
+
+.about {
+    max-width: 750px;
+    text-align: center;
+    margin: auto;
+    line-height: 1.8;
+}
+
+/* EDITOR */
+
+.editor {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 5px 25px #e8d7f0;
+    border: 1px solid #f1d5fa;
+}
+
+.editor h3 {
+    color: var(--pink);
+    margin-bottom: 15px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dfc5ed;
+    border-radius: 8px;
+    margin-bottom: 13px;
+    font-family: Arial;
+    font-size: 14px;
+    background: #fdfaff;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+input[type=file] {
+    background: white;
+}
+
+label {
+    display: block;
+    margin: 12px 0 7px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #743d83;
+}
+
+.adjustment {
+    background: #f9efff;
+    padding: 18px;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+.adjustment input[type=range] {
+    padding: 0;
+    accent-color: var(--pink);
+}
+
+.preview {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    background: #e7c8f5;
+    border-radius: 10px;
+    margin: 12px 0;
+    position: relative;
+}
+
+.preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* POSTS */
+
+.post-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.post-card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #e8d7f0;
+    border: 1px solid #f1d5fa;
+}
+
+.post-card img,
+.post-card video {
+    width: 100%;
+    max-height: 360px;
+    object-fit: contain;
+    display: block;
+    background: #eee5f1;
+}
+
+.post-info {
+    padding: 18px;
+}
+
+.post-info h3 {
+    color: var(--purple);
+    margin-bottom: 8px;
+}
+
+.post-info p {
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.post-info a {
+    display: inline-block;
+    color: #d8009d;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+    font-weight: bold;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.small-button {
+    background: #f5e6fc;
+    color: #743d83;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 13px;
+    cursor: pointer;
+}
+
+.small-button:hover {
+    background: #f8c5ed;
+}
+
+/* FOOTER */
+
+footer {
+    background: #21152c;
+    color: white;
+    text-align: center;
+    padding: 35px;
+}
+
+footer span {
+    color: var(--pink);
+}
+
+@media(max-width:650px) {
+    header {
+        justify-content: center;
+        flex-direction: column;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .hero {
+        height: 380px;
+    }
+
+    section {
+        padding: 45px 5%;
+    }
+
+    .editor {
+        padding: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+    <div class="logo">MY PORTFOLIO ♡</div>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#posts">VLOGS</a>
+        <a href="#upload">UPLOAD</a>
+        <a href="#links">LINKS</a>
+    </nav>
+</header>
+
+<!-- COVER PHOTO -->
+
+<div class="hero" id="home">
+
+    <img id="coverImage" class="cover-image" alt="My cover photo">
+
+    <div class="hero-content">
+        <h1 id="heroTitle">Welcome to My World ♡</h1>
+
+        <p id="heroSubtitle">
+            Lifestyle • Beauty • Travel • Memories
+        </p>
+
+        <a href="#posts" class="neon-button">
+            EXPLORE MY WORLD
+        </a>
+    </div>
+
+</div>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <div class="section-title">
+        <h2>About Me ♡</h2>
+        <p>Get to know me</p>
+    </div>
+
+    <div class="about">
+        <p id="aboutText">
+            Welcome to my personal space!
+            This is where I share my pictures,
+            videos, adventures, lifestyle and
+            beautiful memories. Stay a little,
+            explore and enjoy!
+        </p>
+    </div>
+
+</section>
+
+<!-- COVER EDITOR -->
+
+<section>
+
+    <div class="section-title">
+        <h2>Customize Your Website</h2>
+        <p>Personalize your cover and profile.</p>
+    </div>
+
+    <div class="editor">
+
+        <h3>♡ Header & Profile Settings</h3>
+
+        <label>Website / Profile Name</label>
+        <input id="nameInput" placeholder="Your name or brand">
+
+        <label>Header Title</label>
+        <input id="titleInput" placeholder="Welcome to My World">
+
+        <label>Header Description</label>
+        <input id="subtitleInput" placeholder="Lifestyle • Beauty • Travel">
+
+        <label>About Me Description</label>
+        <textarea id="aboutInput"
+        placeholder="Write something about yourself..."></textarea>
+
+        <label>Choose Your Header / Cover Photo</label>
+        <input type="file" id="coverUpload" accept="image/*">
+
+        <div class="preview">
+            <img id="coverPreview" alt="Cover preview">
+        </div>
+
+        <div class="adjustment">
+
+            <h3>Adjust Your Cover Photo</h3>
+
+            <label>Zoom</label>
+            <input type="range" id="zoom"
+            min="100" max="250" value="100">
+
+            <label>Horizontal Position</label>
+            <input type="range" id="positionX"
+            min="0" max="100" value="50">
+
+            <label>Vertical Position</label>
+            <input type="range" id="positionY"
+            min="0" max="100" value="50">
+
+            <button class="small-button" onclick="resetCrop()">
+                RESET PHOTO POSITION
+            </button>
+
+        </div>
+
+        <button class="neon-button" onclick="saveProfile()">
+            SAVE WEBSITE DESIGN
+        </button>
+
+        <p id="profileMessage"></p>
+
+    </div>
+
+</section>
+
+<!-- UPLOAD POSTS -->
+
+<section id="upload">
+
+    <div class="section-title">
+        <h2>Create a Post ♡</h2>
+        <p>Share your pictures, videos and stories.</p>
+    </div>
+
+    <div class="editor">
+
+        <h3>New Post</h3>
+
+        <input id="postTitle" placeholder="Post title">
+
+        <textarea id="postCaption"
+        placeholder="Write your caption or story..."></textarea>
+
+        <label>Paste a Website / Social Media Link</label>
+        <input type="url" id="postLink"
+        placeholder="https://example.com">
+
+        <label>Upload Pictures or Videos</label>
+        <input type="file" id="postFiles"
+        accept="image/*,video/*" multiple>
+
+        <button class="neon-button" onclick="publishPost()">
+            PUBLISH POST ♡
+        </button>
+
+        <p id="uploadMessage"></p>
+
+    </div>
+
+</section>
+
+<!-- POSTS GALLERY -->
+
+<section id="posts">
+
+    <div class="section-title">
+        <h2>My Vlogs & Memories</h2>
+        <p>My latest pictures, videos and stories.</p>
+    </div>
+
+    <div class="post-grid" id="postContainer"></div>
+
+</section>
+
+<!-- SOCIAL LINKS -->
+
+<section id="links">
+
+    <div class="section-title">
+        <h2>Find Me Online ♡</h2>
+        <p>My social media and other websites.</p>
+    </div>
+
+    <div class="editor">
+
+        <label>Paste Your Social Media URL</label>
+
+        <input id="socialName"
+        placeholder="Platform name (Instagram, TikTok...)">
+
+        <input type="url" id="socialURL"
+        placeholder="https://...">
+
+        <button class="neon-button" onclick="addSocialLink()">
+            ADD SOCIAL LINK
+        </button>
+
+        <div id="socialContainer" style="margin-top:20px"></div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3 id="footerName">
+        MY PORTFOLIO ♡
+    </h3>
+
+    <p>Made with love and creativity.</p>
+
+    <p>© 2026 All Rights Reserved.</p>
+
+    <br>
+
+    <button class="neon-button" onclick="shareWebsite()">
+        SHARE MY WEBSITE
+    </button>
+
+</footer>
+
+<script>
+
+/* DATABASE */
+
+let db;
+let mediaURLs = [];
+let coverURL = null;
+
+const DB = "PinkPurplePortfolio";
+const POST_STORE = "posts";
+const SETTINGS_STORE = "settings";
+
+function openDB() {
+
+    return new Promise((resolve, reject) => {
+
+        const request = indexedDB.open(DB, 1);
+
+        request.onupgradeneeded = () => {
+
+            const database = request.result;
+
+            database.createObjectStore(POST_STORE, {
+                keyPath: "id",
+                autoIncrement: true
+            });
+
+            database.createObjectStore(SETTINGS_STORE, {
+                keyPath: "key"
+            });
+
+        };
+
+        request.onsuccess = () => {
+            db = request.result;
+            resolve();
+        };
+
+        request.onerror = () => reject(request.error);
+
+    });
+
+}
+
+/* DATABASE HELPERS */
+
+function storeData(store, data) {
+
+    return new Promise((resolve, reject) => {
+
+        const tx = db.transaction(store, "readwrite");
+
+        tx.objectStore(store).put(data);
+
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error);
+
+    });
+
+}
+
+function getAll(store) {
+
+    return new Promise((resolve, reject) => {
+
+        const tx = db.transaction(store, "readonly");
+
+        const request = tx.objectStore(store).getAll();
+
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+
+    });
+
+}
+
+function deleteData(store, id) {
+
+    return new Promise((resolve, reject) => {
+
+        const tx = db.transaction(store, "readwrite");
+
+        tx.objectStore(store).delete(id);
+
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error);
+
+    });
+
+}
+
+/* COVER PHOTO PREVIEW */
+
+const coverUpload = document.getElementById("coverUpload");
+const coverPreview = document.getElementById("coverPreview");
+const coverImage = document.getElementById("coverImage");
+
+let selectedCover = null;
+
+coverUpload.addEventListener("change", () => {
+
+    const file = coverUpload.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please choose an image.");
+        coverUpload.value = "";
+        return;
+    }
+
+    selectedCover = file;
+
+    const url = URL.createObjectURL(file);
+
+    coverPreview.src = url;
+
+    updateCrop();
+
+});
+
+/* CROP CONTROLS */
+
+function updateCrop() {
+
+    const zoom = document.getElementById("zoom").value;
+
+    const x = document.getElementById("positionX").value;
+    const y = document.getElementById("positionY").value;
+
+    const position = x + "% " + y + "%";
+
+    coverPreview.style.objectFit = "cover";
+    coverPreview.style.objectPosition = position;
+    coverPreview.style.transform = "scale(" + zoom / 100 + ")";
+
+    coverPreview.style.width = "100%";
+    coverPreview.style.height = "100%";
+
+    coverImage.style.objectPosition = position;
+    coverImage.style.transform = "scale(" + zoom / 100 + ")";
+
+}
+
+["zoom", "positionX", "positionY"].forEach(id => {
+
+    document.getElementById(id).addEventListener(
+        "input", updateCrop
+    );
+
+});
+
+function resetCrop() {
+
+    document.getElementById("zoom").value = 100;
+    document.getElementById("positionX").value = 50;
+    document.getElementById("positionY").value = 50;
+
+    updateCrop();
+
+}
+
+/* SAVE PROFILE */
+
+async function saveProfile() {
+
+    const settings = {
+
+        key: "profile",
+
+        name: document.getElementById("nameInput").value,
+        title: document.getElementById("titleInput").value,
+        subtitle: document.getElementById("subtitleInput").value,
+        about: document.getElementById("aboutInput").value,
+
+        zoom: document.getElementById("zoom").value,
+        x: document.getElementById("positionX").value,
+        y: document.getElementById("positionY").value,
+
+        cover: selectedCover || null
+
+    };
+
+    try {
+
+        const old = (await getAll(SETTINGS_STORE))
+            .find(item => item.key === "profile");
+
+        if (!settings.cover && old) {
+            settings.cover = old.cover;
+        }
+
+        await storeData(SETTINGS_STORE, settings);
+
+        applyProfile(settings);
+
+        document.getElementById("profileMessage").textContent =
+            "Your website design has been saved! ♡";
+
+    } catch (error) {
+
+        alert("Unable to save profile settings.");
+
+    }
+
+}
+
+/* APPLY PROFILE */
+
+function applyProfile(settings) {
+
+    document.getElementById("nameInput").value =
+        settings.name || "";
+
+    document.getElementById("titleInput").value =
+        settings.title || "";
+
+    document.getElementById("subtitleInput").value =
+        settings.subtitle || "";
+
+    document.getElementById("aboutInput").value =
+        settings.about || "";
+
+    document.getElementById("heroTitle").textContent =
+        settings.title || "Welcome to My World ♡";
+
+    document.getElementById("heroSubtitle").textContent =
+        settings.subtitle || "Lifestyle • Beauty • Travel";
+
+    document.getElementById("aboutText").textContent =
+        settings.about || "Welcome to my personal space!";
+
+    document.querySelector(".logo").textContent =
+        settings.name || "MY PORTFOLIO ♡";
+
+    document.getElementById("footerName").textContent =
+        settings.name || "MY PORTFOLIO ♡";
+
+    document.getElementById("zoom").value =
+        settings.zoom || 100;
+
+    document.getElementById("positionX").value =
+        settings.x || 50;
+
+    document.getElementById("positionY").value =
+        settings.y || 50;
+
+    if (settings.cover) {
+
+        if (coverURL) URL.revokeObjectURL(coverURL);
+
+        coverURL = URL.createObjectURL(settings.cover);
+
+        coverImage.src = coverURL;
+        coverImage.style.display = "block";
+
+        coverPreview.src = coverURL;
+
+    }
+
+    updateCrop();
+
+}
+
+/* PUBLISH POSTS */
+
+async function publishPost() {
+
+    const title = document.getElementById("postTitle").value.trim();
+
+    const caption =
+        document.getElementById("postCaption").value.trim();
+
+    const rawLink =
+        document.getElementById("postLink").value.trim();
+
+    const files = Array.from(
+        document.getElementById("postFiles").files
+    );
+
+    let link = "";
+
+    if (rawLink) {
+
+        try {
+
+            const url = new URL(rawLink);
+
+            if (!["http:", "https:"].includes(url.protocol)) {
+                throw new Error("Invalid protocol");
+            }
+
+            link = url.href;
+
+        } catch (error) {
+
+            alert("Please enter a valid website link.");
+            return;
+
+        }
+
+    }
+
+    if (!title && !caption && !files.length && !link) {
+
+        alert("Please add a title, caption, link or media.");
+        return;
+
+    }
+
+    if (files.some(file =>
+        !file.type.startsWith("image/") &&
+        !file.type.startsWith("video/")
+    )) {
+
+        alert("Only image and video files are supported.");
+        return;
+
+    }
+
+    const post = {
+
+        title,
+        caption,
+        link,
+        files,
+        date: new Date().toLocaleDateString()
+
+    };
+
+    try {
+
+        await storeData(POST_STORE, post);
+
+        document.getElementById("postTitle").value = "";
+        document.getElementById("postCaption").value = "";
+        document.getElementById("postLink").value = "";
+        document.getElementById("postFiles").value = "";
+
+        document.getElementById("uploadMessage").textContent =
+            "Your post has been published! ♡";
+
+        await displayPosts();
+
+    } catch (error) {
+
+        alert("Upload failed. Check your available browser storage.");
+
+    }
+
+}
+
+/* DISPLAY POSTS */
+
+async function displayPosts() {
+
+    mediaURLs.forEach(url => URL.revokeObjectURL(url));
+    mediaURLs = [];
+
+    const posts = await getAll(POST_STORE);
+
+    const container = document.getElementById("postContainer");
+
+    container.replaceChildren();
+
+    posts.reverse().forEach(post => {
+
+        const card = document.createElement("div");
+        card.className = "post-card";
+
+        const info = document.createElement("div");
+        info.className = "post-info";
+
+        if (post.title) {
+
+            const heading = document.createElement("h3");
+            heading.textContent = post.title;
+
+            info.appendChild(heading);
+
+        }
+
+        if (post.caption) {
+
+            const paragraph = document.createElement("p");
+            paragraph.textContent = post.caption;
+
+            info.appendChild(paragraph);
+
+        }
+
+        (post.files || []).forEach(file => {
+
+            const url = URL.createObjectURL(file);
+
+            mediaURLs.push(url);
+
+            let media;
+
+            if (file.type.startsWith("image/")) {
+
+                media = document.createElement("img");
+                media.alt = post.title || "My photo";
+
+            } else {
+
+                media = document.createElement("video");
+                media.controls = true;
+                media.preload = "metadata";
+
+            }
+
+            media.src = url;
+
+            card.appendChild(media);
+
+        });
+
+        if (post.link) {
+
+            const link = document.createElement("a");
+
+            link.href = post.link;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "VISIT LINK ↗";
+
+            info.appendChild(link);
+
+        }
+
+        const date = document.createElement("p");
+        date.style.color = "#a58aa9";
+        date.style.fontSize = "12px";
+        date.style.marginTop = "10px";
+        date.textContent = post.date || "";
+
+        info.appendChild(date);
+
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        const share = document.createElement("button");
+        share.className = "small-button";
+        share.textContent = "SHARE";
+
+        share.onclick = () => sharePost(post);
+
+        const remove = document.createElement("button");
+        remove.className = "small-button";
+        remove.textContent = "DELETE";
+
+        remove.onclick = async () => {
+
+            if (confirm("Are you sure you want to delete this post?")) {
+
+                await deleteData(POST_STORE, post.id);
+                displayPosts();
+
+            }
+
+        };
+
+        actions.append(share, remove);
+
+        info.appendChild(actions);
+
+        card.appendChild(info);
+
+        container.appendChild(card);
+
+    });
+
+    if (!posts.length) {
+
+        container.innerHTML =
+            "<p>Your posts will appear here. Start sharing! ♡</p>";
+
+    }
+
+}
+
+/* SHARE POSTS */
+
+async function sharePost(post) {
+
+    const website = location.href.split("#")[0];
+
+    const text = [
+        post.title,
+        post.caption,
+        post.link,
+        website
+    ].filter(Boolean).join("\n\n");
+
+    if (navigator.share) {
+
+        try {
+
+            await navigator.share({
+                title: post.title || "My latest post",
+                text: text,
+                url: website
+            });
+
+            return;
+
+        } catch (error) {}
+
+    }
+
+    try {
+
+        await navigator.clipboard.writeText(text);
+        alert("Post details copied!");
+
+    } catch (error) {
+
+        prompt("Copy your post details:", text);
+
+    }
+
+}
+
+/* SOCIAL LINKS */
+
+async function addSocialLink() {
+
+    const name = document.getElementById("socialName").value.trim();
+    const rawURL = document.getElementById("socialURL").value.trim();
+
+    if (!name || !rawURL) {
+
+        alert("Please enter a platform name and URL.");
+        return;
+
+    }
+
+    let url;
+
+    try {
+
+        url = new URL(rawURL);
+
+        if (!["http:", "https:"].includes(url.protocol)) {
+            throw new Error();
+        }
+
+    } catch (error) {
+
+        alert("Please enter a valid HTTP or HTTPS URL.");
+        return;
+
+    }
+
+    const links = await getAll(SETTINGS_STORE);
+
+    const existing = links.find(item => item.key === "social");
+
+    const list = existing ? existing.links : [];
+
+    list.push({
+        name: name,
+        url: url.href
+    });
+
+    await storeData(SETTINGS_STORE, {
+        key: "social",
+        links: list
+    });
+
+    document.getElementById("socialName").value = "";
+    document.getElementById("socialURL").value = "";
+
+    displaySocialLinks();
+
+}
+
+async function displaySocialLinks() {
+
+    const all = await getAll(SETTINGS_STORE);
+
+    const data = all.find(item => item.key === "social");
+
+    const container = document.getElementById("socialContainer");
+
+    container.replaceChildren();
+
+    if (!data || !data.links.length) {
+
+        container.textContent = "Your social links will appear here.";
+
+        return;
+
+    }
+
+    data.links.forEach((item, index) => {
+
+        const row = document.createElement("p");
+
+        row.style.margin = "12px 0";
+
+        const anchor = document.createElement("a");
+
+        anchor.href = item.url;
+        anchor.target = "_blank";
+        anchor.rel = "noopener noreferrer";
+        anchor.textContent = item.name + " ↗";
+        anchor.style.color = "#e600a8";
+
+        const remove = document.createElement("button");
+
+        remove.className = "small-button";
+        remove.textContent = "Remove";
+        remove.style.marginLeft = "12px";
+
+        remove.onclick = async () => {
+
+            data.links.splice(index, 1);
+
+            await storeData(SETTINGS_STORE, data);
+
+            displaySocialLinks();
+
+        };
+
+        row.append(anchor, remove);
+
+        container.appendChild(row);
+
+    });
+
+}
+
+/* SHARE WEBSITE */
+
+async function shareWebsite() {
+
+    const url = location.href.split("#")[0];
+
+    if (navigator.share) {
+
+        try {
+
+            await navigator.share({
+                title: "My Portfolio",
+                text: "Visit my personal website!",
+                url: url
+            });
+
+        } catch (error) {}
+
+    } else {
+
+        try {
+
+            await navigator.clipboard.writeText(url);
+            alert("Website URL copied!");
+
+        } catch (error) {
+
+            prompt("Copy your website URL:", url);
+
+        }
+
+    }
+
+}
+
+/* START WEBSITE */
+
+async function startWebsite() {
+
+    try {
+
+        await openDB();
+
+        const settings = await getAll(SETTINGS_STORE);
+
+        const profile = settings.find(
+            item => item.key === "profile"
+        );
+
+        if (profile) applyProfile(profile);
+
+        await displayPosts();
+        await displaySocialLinks();
+
+    } catch (error) {
+
+        alert("Unable to open website storage. Please use a modern browser.");
+
+    }
+
+}
+
+startWebsite();
+
+</script>
+
+</body>
+</html>
